@@ -1,36 +1,94 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ThinkSpace – Agentic Workspace Platform
+
+**A ThinkSpace for whatever you're building.**
+
+ThinkSpace is an AI-powered collaborative workspace that brings documents, interactive canvases, and an intelligent AI assistant together in one place. It helps users organize ideas, create documents, visualize concepts, and collaborate in real time.
+
+## Features
+
+- **AI Assistant:** An AI-powered assistant that understands instructions and works across documents and canvases.
+- **Interactive Canvas:** Create and visualize ideas using tldraw, including custom ERD table shapes with editable columns and relationship arrows.
+- **Rich Text Editor:** Create and edit structured documents using BlockNote.
+- **Real-Time Collaboration:** Collaborate on documents and canvases with live updates.
+- **AI-Powered Workspace Creation:** Create workspaces by describing your ideas using text or voice.
+- **Workspace Management:** Organize workspaces using a Kanban board with drag-and-drop functionality.
+- **Team Collaboration:** Create and manage team workspaces using Clerk Organizations.
+- **Public Sharing:** Share workspaces through public, read-only links.
+- **PDF Export:** Export documents and canvases as PDF files.
+- **Authentication:** Secure user authentication using Clerk.
+- **Subscription Management:** Subscription plans, usage tracking, and workspace limits using Clerk Billing.
+
+## Tech Stack
+
+| Category | Technologies |
+|---|---|
+| Framework | Next.js |
+| Frontend | React, TypeScript |
+| Styling | Tailwind CSS |
+| UI Components | shadcn/ui |
+| Authentication | Clerk |
+| Database | Supabase PostgreSQL |
+| ORM | Prisma |
+| AI Integration | Google Gemini, Vercel AI SDK |
+| Interactive Canvas | tldraw |
+| Document Editor | BlockNote |
+| Real-Time Collaboration | Yjs, Supabase Realtime, tldraw sync |
+| PDF Export | BlockNote PDF Exporter, React PDF, jsPDF |
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 22 or later
+- npm
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone <your-repository-url>
+cd thinkspace
+npm install
+```
+
+### Environment Variables
+
+Create a `.env` or `.env.local` file in the root directory and configure the following variables:
+
+```env
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=
+CLERK_SECRET_KEY=
+
+DATABASE_URL=
+DIRECT_URL=
+
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
+
+GOOGLE_GENERATIVE_AI_API_KEY=
+```
+
+Add the appropriate credentials from your Clerk, Supabase, and Google AI Studio accounts.
+
+**Note:** Never commit environment files or expose secret API keys in your repository.
+
+### Run Locally
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Live Demo
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+**Live Application:** [ThinkSpace](YOUR_DEPLOYED_VERCEL_URL)
 
-## Learn More
+## Project Purpose
 
-To learn more about Next.js, take a look at the following resources:
+ThinkSpace was developed as a personal project to explore and demonstrate modern frontend and full-stack development concepts, including AI integration, real-time collaboration, interactive canvas development, authentication, database management, and document editing.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**Built with Next.js, React, TypeScript, and AI.**
