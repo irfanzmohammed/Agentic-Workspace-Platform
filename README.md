@@ -47,7 +47,7 @@ ThinkSpace is an AI-powered collaborative workspace that brings documents, inter
 Clone the repository:
 
 ```bash
-git clone <https://github.com/irfanzmohammed/Agentic-Workspace-Platform.git>
+git clone https://github.com/irfanzmohammed/Agentic-Workspace-Platform.git
 cd Agentic-Workspace-Platform
 npm install
 ```
@@ -83,7 +83,7 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ## Live Demo
 
-**Live Application:** [ThinkSpace](YOUR_DEPLOYED_VERCEL_URL)
+**Live Application:** [ThinkSpace](https://thinkspace-platform.vercel.app)
 
 ## Project Purpose
 
