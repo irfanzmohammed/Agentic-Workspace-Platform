@@ -47,8 +47,8 @@ ThinkSpace is an AI-powered collaborative workspace that brings documents, inter
 Clone the repository:
 
 ```bash
-git clone <your-repository-url>
-cd thinkspace
+git clone <https://github.com/irfanzmohammed/Agentic-Workspace-Platform.git>
+cd Agentic-Workspace-Platform
 npm install
 ```
 
