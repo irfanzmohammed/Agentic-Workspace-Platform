@@ -49,11 +49,11 @@ export default function Home() {
               loop
               playsInline
               poster="/videos/hero-poster.jpg"
-              aria-label="Outpost walkthrough: the agent draws an architecture diagram and writes the spec"
+              aria-label="Thinkspace walkthrough: the agent draws an architecture diagram and writes the spec"
               className="size-full object-cover"
             >
-              <source src="/videos/hero.webm" type="video/webm" />
-              <source src="/videos/hero.mp4" type="video/mp4" />
+              <source src="/videos/thinkspace_hero.webm" type="video/webm" />
+              <source src="/videos/thinkspace_hero.mp4" type="video/mp4" />
             </video>
           </div>
         </div>
