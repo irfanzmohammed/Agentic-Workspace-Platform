@@ -1,6 +1,7 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono,Bricolage_Grotesque } from "next/font/google";
-import { TooltipProvider } from "@/components/ui/tooltip"
+
+import type { Metadata, Viewport } from "next";
+import { Geist, Geist_Mono, Bricolage_Grotesque } from "next/font/google";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
 import AppShell from "@/components/AppShell";
@@ -30,25 +31,34 @@ export const metadata: Metadata = {
   description: "An AI agent that draws and writes alongside you and your team, live.",
 };
 
+// BlockNote mobile compatibility
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  interactiveWidget: "resizes-content",
+};
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <ClerkProvider appearance={{
+    <ClerkProvider
+      appearance={{
         theme: dark,
         variables: { colorPrimary: "oklch(0.74 0.16 55)" },
-      }}>
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${bricolage.variable} h-full antialiased`}
+      }}
     >
-      <body className="min-h-full flex flex-col">
-       <TooltipProvider>
-         <UpgradeDialogProvider>
+      <html
+        lang="en"
+        className={`${geistSans.variable} ${geistMono.variable} ${bricolage.variable} h-full antialiased`}
+      >
+        <body className="min-h-full flex flex-col">
+          <TooltipProvider>
+            <UpgradeDialogProvider>
               <AppShell>{children}</AppShell>
             </UpgradeDialogProvider>
-        </TooltipProvider>
-       <Toaster richColors/>
+          </TooltipProvider>
+          <Toaster richColors />
         </body>
-    </html>
+      </html>
     </ClerkProvider>
   );
 }

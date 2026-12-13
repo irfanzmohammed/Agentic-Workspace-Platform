@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-// import { MapAnnotations } from "./_components/MapAnnotations";
+import { MapAnnotations } from "./_components/MapAnnotations";
 import { PricingPlans } from "@/components/PricingPlans";
 import { AUDIENCES, STEPS, SURFACES } from "./_data/landing";
 
@@ -11,14 +11,15 @@ export default function Home() {
     <div className="flex flex-1 flex-col">
       {/* Hero, over the topographic contours that give Outpost its look */}
       <section className="topo-bg px-6 pt-10 pb-24 md:px-10 md:pt-16">
-        {/* <MapAnnotations /> */}
+        <MapAnnotations />
         <div className="mx-auto flex max-w-5xl flex-col items-center text-center">
           <SectionLabel>Early access</SectionLabel>
 
-          <h1 className="mt-2 max-w-3xl text-4xl font-semibold tracking-tight md:text-6xl">
+         <h1 className="mt-2 max-w-3xl text-4xl font-semibold tracking-tight md:text-6xl">
             A <span className="text-primary">thinkspace</span> for whatever
             you&apos;re building
           </h1>
+
 
           <p className="mt-6 max-w-xl text-lg text-muted-foreground">
             Chat with an AI agent that draws on your canvas and writes your
@@ -85,7 +86,7 @@ export default function Home() {
               One agent, one workspace, your whole team
             </h2>
             <p className="mt-4 text-muted-foreground">
-              Outpost isn&apos;t another AI diagram generator. The same agent
+              Thinkspace isn&apos;t another AI diagram generator. The same agent
               reasons across your canvas and your docs, turning a rough sketch
               into a written spec without you copying anything by hand. And your
               team is right there with you.
@@ -149,7 +150,7 @@ export default function Home() {
 
       {/* Closing CTA, back over the map so the page opens and closes on it */}
       <section className="topo-bg border-t border-white/10 px-6 py-28 md:px-10">
-        {/* <MapAnnotations /> */}
+        <MapAnnotations />
         <div className="mx-auto flex max-w-3xl flex-col items-center gap-6 text-center">
           <Image
             src="/brand/mascot-dark.png"
