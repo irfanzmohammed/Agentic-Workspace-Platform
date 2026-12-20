@@ -58,33 +58,33 @@
   --card-foreground: oklch(0.97 0.002 285);
   --popover: oklch(0.18 0.005 285);
   --popover-foreground: oklch(0.97 0.002 285);
-  /* Amber accent — brand color, deliberately not the generic AI-purple */
-  --primary: oklch(0.74 0.16 55);
-  --primary-foreground: oklch(0.15 0.02 55);
+  /* Cyan accent — brand color, deliberately not the generic AI-purple */
+  --primary: oklch(0.8 0.12 200);
+  --primary-foreground: oklch(0.15 0.02 200);
   --secondary: oklch(0.24 0.006 285);
   --secondary-foreground: oklch(0.97 0.002 285);
   --muted: oklch(0.22 0.006 285);
   --muted-foreground: oklch(0.64 0.01 285);
-  --accent: oklch(0.27 0.02 55);
-  --accent-foreground: oklch(0.93 0.03 60);
+  --accent: oklch(0.27 0.02 200);
+  --accent-foreground: oklch(0.93 0.03 200);
   --destructive: oklch(0.65 0.22 25);
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 12%);
-  --ring: oklch(0.74 0.16 55 / 50%);
-  --chart-1: oklch(0.74 0.16 55);
-  --chart-2: oklch(0.6 0.14 40);
+  --ring: oklch(0.8 0.12 200 / 50%);
+  --chart-1: oklch(0.8 0.12 200);
+  --chart-2: oklch(0.6 0.11 215);
   --chart-3: oklch(0.5 0.02 285);
   --chart-4: oklch(0.4 0.01 285);
   --chart-5: oklch(0.3 0.01 285);
   --radius: 0.625rem;
   --sidebar: oklch(0.15 0.004 285);
   --sidebar-foreground: oklch(0.97 0.002 285);
-  --sidebar-primary: oklch(0.74 0.16 55);
-  --sidebar-primary-foreground: oklch(0.15 0.02 55);
+  --sidebar-primary: oklch(0.8 0.12 200);
+  --sidebar-primary-foreground: oklch(0.15 0.02 200);
   --sidebar-accent: oklch(0.22 0.006 285);
   --sidebar-accent-foreground: oklch(0.97 0.002 285);
   --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.74 0.16 55 / 50%);
+  --sidebar-ring: oklch(0.8 0.12 200 / 50%);
 }
 
 @layer base {
@@ -114,7 +114,7 @@
 
 /* Topographic contours (public/textures/topo.svg): Thinkspace's background identity, a nod to
    mapping unknown territory. Opt-in per section, never over the doc or canvas editors.
-   The SVG is used as a mask over a color gradient, so lines glow amber at the center and cool to grey
+   The SVG is used as a mask over a color gradient, so lines glow cyan at the center and cool to grey
    at the edges; a second mask layer fades the whole map out softly. */
 @utility topo-bg {
   position: relative;
@@ -127,8 +127,8 @@
     z-index: -1;
     pointer-events: none;
     background: radial-gradient(ellipse 40% 50% at 50% 42%,
-        oklch(0.78 0.16 60),
-        oklch(0.74 0.16 55 / 0.55) 45%,
+        oklch(0.85 0.12 195),
+        oklch(0.8 0.12 200 / 0.55) 45%,
         oklch(1 0 0 / 0.45) 75%);
     mask-image:
       url("/textures/topo.svg"),
@@ -141,13 +141,13 @@
   }
 }
 
-/* Registration marks: small amber corner ticks just outside an element, like the crop marks on a
+/* Registration marks: small cyan corner ticks just outside an element, like the crop marks on a
    printed map sheet. Put it on a wrapper, since an overflow-hidden element would clip them. */
 @utility survey-frame {
   position: relative;
 
   &::after {
-    --mark: oklch(0.74 0.16 55 / 0.7);
+    --mark: oklch(0.8 0.12 200 / 0.7);
     --size: 14px;
     content: "";
     position: absolute;
@@ -187,4 +187,23 @@
       animation-range: 0 500px;
     }
   }
+}
+
+.tl-container.tl-theme__dark,
+.tl-container.tl-theme__light {
+  --color-selected: oklch(0.8 0.12 200);
+  --color-selected-contrast: oklch(0.15 0.02 200);
+  --color-selection-stroke: oklch(0.8 0.12 200);
+  --color-selection-fill: oklch(0.8 0.12 200 / 0.1);
+  --color-focus: oklch(0.8 0.12 200);
+}
+
+/* tldraw selected tool: darker cyan, this spot only */
+.tl-container .tlui-button__tool[aria-pressed="true"]:not(:disabled, [data-disabled])::after {
+  background: oklch(0.7 0.1195 204) !important;
+  opacity: 1 !important;
+}
+
+.tl-container .tlui-button__tool[aria-pressed="true"] {
+  color: white !important;
 }
